@@ -43,6 +43,7 @@ class MainActivity : AppCompatActivity() {
     private var latestSnapshot: DeviceSecurityChecker.ReadinessSnapshot? = null
     private var isNetworkCallbackRegistered = false
     private var isBluetoothReceiverRegistered = false
+    private var hasPromptedDndAccess = false
 
     private val uiHandler = Handler(Looper.getMainLooper())
 
@@ -113,6 +114,7 @@ class MainActivity : AppCompatActivity() {
         applySystemBarInsets()
         setupListeners()
         requestBluetoothPermissionIfNeededOnLaunch()
+        activateDndOnStartup()
         refreshDeviceReadiness()
     }
 
@@ -123,6 +125,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        DeviceSecurityChecker.enableExamDndMode(this)
         refreshDeviceReadiness()
         uiHandler.removeCallbacks(readinessPollRunnable)
         uiHandler.postDelayed(readinessPollRunnable, READINESS_POLL_INTERVAL_MS)
@@ -136,6 +139,13 @@ class MainActivity : AppCompatActivity() {
     override fun onStop() {
         super.onStop()
         unregisterRealtimeMonitors()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (isFinishing) {
+            DeviceSecurityChecker.restorePreviousDndMode(this)
+        }
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -201,6 +211,37 @@ class MainActivity : AppCompatActivity() {
             !DeviceSecurityChecker.hasBluetoothPermission(this)
         ) {
             bluetoothPermissionLauncher.launch(Manifest.permission.BLUETOOTH_CONNECT)
+        }
+    }
+
+    /**
+     * Mengaktifkan Mode Jangan Ganggu (DND) segera saat aplikasi dijalankan.
+     * Jika akses kebijakan DND belum diberikan, arahkan pengguna ke pengaturan sistem.
+     */
+    private fun activateDndOnStartup() {
+        if (DeviceSecurityChecker.enableExamDndMode(this)) return
+        if (hasPromptedDndAccess || Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+
+        hasPromptedDndAccess = true
+        MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.dnd_dialog_title)
+            .setMessage(R.string.dnd_dialog_message)
+            .setPositiveButton(R.string.dnd_dialog_btn_enable) { _, _ ->
+                openDndAccessSettings()
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun openDndAccessSettings() {
+        try {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                startActivity(Intent(Settings.ACTION_NOTIFICATION_POLICY_ACCESS_SETTINGS))
+            } else {
+                startActivity(Intent(Settings.ACTION_SETTINGS))
+            }
+        } catch (_: Exception) {
+            startActivity(Intent(Settings.ACTION_SETTINGS))
         }
     }
 

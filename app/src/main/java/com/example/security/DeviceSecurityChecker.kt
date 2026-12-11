@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.Activity
 import android.app.ActivityManager
 import android.app.AppOpsManager
+import android.app.NotificationManager
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
@@ -292,5 +293,62 @@ object DeviceSecurityChecker {
         val hasValidHost = Patterns.WEB_URL.matcher(candidate).matches()
 
         return if (isWebScheme && hasValidHost) candidate else null
+    }
+
+    private var savedInterruptionFilter: Int? = null
+
+    /**
+     * Memeriksa apakah aplikasi telah diberi izin mengatur Mode Jangan Ganggu (DND).
+     */
+    fun isDndAccessGranted(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return false
+        return nm.isNotificationPolicyAccessGranted
+    }
+
+    /**
+     * Mengaktifkan Mode Jangan Ganggu (INTERRUPTION_FILTER_ALARMS) agar semua notifikasi
+     * dan panggilan dibisukan/disembunyikan selama ujian tanpa membisukan sirine alarm.
+     */
+    fun enableExamDndMode(context: Context): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return true
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return false
+        if (!nm.isNotificationPolicyAccessGranted) return false
+
+        return try {
+            val current = nm.currentInterruptionFilter
+            if (savedInterruptionFilter == null &&
+                current != NotificationManager.INTERRUPTION_FILTER_ALARMS
+            ) {
+                savedInterruptionFilter = current
+            }
+            if (current != NotificationManager.INTERRUPTION_FILTER_ALARMS) {
+                nm.setInterruptionFilter(NotificationManager.INTERRUPTION_FILTER_ALARMS)
+            }
+            true
+        } catch (_: SecurityException) {
+            false
+        }
+    }
+
+    /**
+     * Mengembalikan mode DND perangkat ke kondisi awal ketika aplikasi ditutup dengan aman.
+     */
+    fun restorePreviousDndMode(context: Context) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return
+        val previous = savedInterruptionFilter ?: return
+        val nm = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
+            ?: return
+        if (!nm.isNotificationPolicyAccessGranted) return
+
+        try {
+            nm.setInterruptionFilter(previous)
+        } catch (_: SecurityException) {
+            // Abaikan jika izin dicabut oleh pengguna
+        } finally {
+            savedInterruptionFilter = null
+        }
     }
 }

@@ -162,6 +162,7 @@ class ExamActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         activeWebView?.onResume()
+        DeviceSecurityChecker.enableExamDndMode(this)
         enforceMaxVolume()
         enableImmersiveFullscreen()
         if (!isExamFinished) {
@@ -577,6 +578,8 @@ class ExamActivity : AppCompatActivity() {
      * Memeriksa kondisi lingkungan secara langsung saat ujian berlangsung (Bluetooth, Overlay, dan Pinned App).
      */
     private fun runLiveEnvironmentChecks() {
+        DeviceSecurityChecker.enableExamDndMode(this)
+
         val btStatus = DeviceSecurityChecker.getBluetoothStatus(this)
         if (btStatus == DeviceSecurityChecker.BluetoothStatus.FAIL_ON) {
             triggerSecurityViolation(getString(R.string.violation_reason_bluetooth_on))
@@ -664,8 +667,8 @@ class ExamActivity : AppCompatActivity() {
     }
 
     /**
-     * Menampilkan dialog verifikasi PIN Pengawas (default: 123456).
-     * Satu-satunya cara resmi untuk menghentikan sirine alarm dan/atau mengakhiri ujian.
+     * Menampilkan dialog verifikasi PIN Pengawas (ujian3636).
+     * Satu-satunya cara resmi untuk menghentikan sirine alarm dan mengakhiri sesi ujian.
      */
     private fun showProctorPinDialog() {
         if (activePinDialog?.isShowing == true) return
@@ -673,20 +676,16 @@ class ExamActivity : AppCompatActivity() {
         val dialogBinding = DialogProctorPinBinding.inflate(LayoutInflater.from(this))
         isProctorDialogShowing = true
 
-        val builder = MaterialAlertDialogBuilder(this)
+        val dialog = MaterialAlertDialogBuilder(this)
             .setTitle(R.string.proctor_dialog_title)
             .setView(dialogBinding.root)
             .setCancelable(false)
             .setPositiveButton(R.string.proctor_btn_end_exam, null)
-            .setNegativeButton(R.string.proctor_btn_cancel) { dialog, _ ->
-                dialog.dismiss()
+            .setNegativeButton(R.string.proctor_btn_cancel) { d, _ ->
+                d.dismiss()
             }
+            .create()
 
-        if (isViolationActive) {
-            builder.setNeutralButton(R.string.proctor_btn_resume_exam, null)
-        }
-
-        val dialog = builder.create()
         dialog.setOnDismissListener {
             isProctorDialogShowing = false
             activePinDialog = null
@@ -710,21 +709,6 @@ class ExamActivity : AppCompatActivity() {
                     finish()
                 } else {
                     dialogBinding.tilProctorPin.error = getString(R.string.proctor_pin_wrong)
-                }
-            }
-
-            if (isViolationActive) {
-                dialog.getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener {
-                    val enteredPin = dialogBinding.etProctorPin.text?.toString()?.trim().orEmpty()
-                    if (enteredPin == PROCTOR_PIN) {
-                        isViolationActive = false
-                        stopSirenAlarm()
-                        binding.layoutViolationOverlay.visibility = View.GONE
-                        dialog.dismiss()
-                        enableImmersiveFullscreen()
-                    } else {
-                        dialogBinding.tilProctorPin.error = getString(R.string.proctor_pin_wrong)
-                    }
                 }
             }
         }

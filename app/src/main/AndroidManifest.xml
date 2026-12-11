@@ -16,6 +16,9 @@
     <!-- Kontrol audio untuk memaksa volume maksimal & sirine alarm -->
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
 
+    <!-- Akses Mode Jangan Ganggu (DND) agar tidak ada notifikasi mengganggu saat ujian -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+
     <!-- Getar tambahan saat pelanggaran keamanan terdeteksi -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
