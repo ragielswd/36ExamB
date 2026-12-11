@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.SecureExam" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_blue_600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorPrimaryContainer">@color/brand_blue_100</item>
+        <item name="colorOnPrimaryContainer">@color/brand_slate_900</item>
+        <item name="colorSecondary">@color/brand_slate_800</item>
+        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorSurface">@color/surface_card</item>
+        <item name="colorOnSurface">@color/brand_slate_900</item>
+        <item name="android:colorBackground">@color/surface_canvas</item>
+        <item name="android:statusBarColor">@color/brand_slate_900</item>
+        <item name="android:navigationBarColor">@color/surface_canvas</item>
+    </style>
+
+    <style name="Theme.SecureExam.Fullscreen" parent="Theme.SecureExam">
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:statusBarColor">@color/brand_slate_900</item>
+        <item name="android:navigationBarColor">@color/brand_slate_900</item>
+    </style>
+</resources>

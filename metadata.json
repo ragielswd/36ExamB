@@ -1,0 +1,6 @@
+{
+  "name": "36ExamB",
+  "description": "Secure Exam Browser with real-time device readiness verification, locked WebView, anti-cheat protections, and proctor PIN alarm control.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

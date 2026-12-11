@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_slate_900">#0F172A</color>
+    <color name="brand_slate_800">#1E293B</color>
+    <color name="brand_slate_700">#334155</color>
+    <color name="brand_slate_500">#64748B</color>
+    <color name="brand_slate_200">#E2E8F0</color>
+    <color name="brand_slate_50">#F8FAFC</color>
+
+    <color name="brand_blue_600">#0284C7</color>
+    <color name="brand_blue_700">#0369A1</color>
+    <color name="brand_blue_100">#E0F2FE</color>
+    <color name="brand_cyan_400">#38BDF8</color>
+
+    <color name="surface_canvas">#F1F5F9</color>
+    <color name="surface_card">#FFFFFF</color>
+
+    <color name="status_pass_fg">#15803D</color>
+    <color name="status_pass_bg">#DCFCE7</color>
+
+    <color name="status_fail_fg">#B91C1C</color>
+    <color name="status_fail_bg">#FEE2E2</color>
+
+    <color name="status_warn_fg">#B45309</color>
+    <color name="status_warn_bg">#FEF3C7</color>
+
+    <color name="alarm_overlay_bg">#991B1B</color>
+    <color name="alarm_overlay_card">#7F1D1D</color>
+    <color name="alarm_accent">#FCA5A5</color>
+
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

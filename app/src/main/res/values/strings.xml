@@ -1,0 +1,98 @@
+<resources>
+    <string name="app_name">36ExamB</string>
+
+    <!-- Dashboard Header -->
+    <string name="dashboard_title">36ExamB</string>
+    <string name="dashboard_subtitle">Dasbor Kesiapan Perangkat &amp; Akses Ujian Terkunci</string>
+    <string name="badge_ready">SIAP UJIAN</string>
+    <string name="badge_not_ready">BELUM MEMENUHI SYARAT</string>
+
+    <!-- Exam Access Card -->
+    <string name="default_exam_url" translatable="false">https://ragielswd.github.io/PortalAsesmen/</string>
+    <string name="section_exam_access">Portal Asesmen Ujian</string>
+    <string name="portal_exam_desc">Pastikan seluruh 5 indikator kesiapan perangkat di bawah berstatus hijau sebelum memulai sesi ujian.</string>
+    <string name="btn_start_exam">Mulai Ujian</string>
+    <string name="error_device_not_ready">Semua 5 syarat kesiapan perangkat harus berstatus HIJAU sebelum memulai ujian.</string>
+
+    <!-- Device Readiness Card -->
+    <string name="section_device_readiness">Kesiapan Perangkat (Real-Time)</string>
+    <string name="btn_refresh_checks">Periksa Ulang</string>
+
+    <string name="check_internet_title">Koneksi Internet</string>
+    <string name="check_internet_pass">Terhubung — Siap mengakses server ujian</string>
+    <string name="check_internet_fail">Terputus — Aktifkan Wi-Fi atau Data Seluler</string>
+
+    <string name="check_bluetooth_title">Status Bluetooth</string>
+    <string name="check_bluetooth_pass">Mati (OFF) — Tidak ada koneksi perangkat eksternal</string>
+    <string name="check_bluetooth_fail">Menyala (ON) — Harap matikan Bluetooth</string>
+    <string name="check_bluetooth_no_perm">Izin Bluetooth diperlukan untuk memverifikasi status</string>
+    <string name="check_bluetooth_unavailable">Perangkat tidak memiliki modul Bluetooth (Aman)</string>
+    <string name="btn_bluetooth_settings">Buka Pengaturan</string>
+    <string name="btn_grant_bluetooth">Beri Izin</string>
+
+    <string name="check_overlay_title">Aplikasi Floating (Overlay)</string>
+    <string name="check_overlay_pass">Aman — Tidak terdeteksi aplikasi overlay aktif</string>
+    <string name="check_overlay_fail">Terdeteksi %1$d aplikasi berizin overlay: %2$s</string>
+    <string name="btn_overlay_settings">Kelola Overlay</string>
+
+    <string name="check_split_screen_title">Status Split Screen</string>
+    <string name="check_split_screen_pass">Layar Penuh — Tidak dalam mode Split-Screen</string>
+    <string name="check_split_screen_fail">Split-Screen Aktif — Tutup jendela lain ke layar penuh</string>
+
+    <string name="check_pinned_app_title">Status Pinned App</string>
+    <string name="check_pinned_app_pass">Tersemat (Pinned) — Aplikasi terkunci di layar</string>
+    <string name="check_pinned_app_fail">Belum Tersemat — Wajib aktifkan Pin / Sematkan Layar</string>
+    <string name="btn_pin_app">Sematkan Aplikasi</string>
+    <string name="pin_app_help_title">Aktifkan Sematkan Layar (App Pinning)</string>
+    <string name="pin_app_help_message">Fitur Sematkan Aplikasi/Layar belum aktif di sistem Android Anda. Buka Pengaturan Keamanan lalu aktifkan \"Sematkan Aplikasi\" (App Pinning), kemudian tekan Sematkan Aplikasi kembali.</string>
+    <string name="btn_open_security_settings">Pengaturan Keamanan</string>
+
+    <string name="status_pass_label">AMAN</string>
+    <string name="status_fail_label">PERLU TINDAKAN</string>
+
+    <!-- QR & Permissions -->
+    <string name="qr_scanner_prompt">Arahkan kamera ke QR Code tautan ujian</string>
+    <string name="qr_scan_cancelled">Pemindaian QR dibatalkan</string>
+    <string name="qr_scan_success">QR Code berhasil dipindai</string>
+    <string name="camera_permission_denied">Izin kamera ditolak. Aktifkan izin kamera untuk memindai QR.</string>
+    <string name="bluetooth_permission_denied">Izin Bluetooth ditolak. Berikan izin untuk memantau status Bluetooth.</string>
+
+    <!-- Exam Activity Controls -->
+    <string name="exam_btn_back">Kembali</string>
+    <string name="exam_btn_reload">Muat Ulang</string>
+    <string name="exam_btn_exit">Keluar</string>
+    <string name="exam_locked_badge">UJIAN TERKUNCI</string>
+    <string name="exam_webview_loading">Memuat halaman ujian…</string>
+    <string name="exam_error_title">Gagal Memuat Halaman</string>
+    <string name="exam_error_desc">Periksa koneksi internet Anda lalu tekan Muat Ulang.</string>
+
+    <!-- Proctor PIN Dialog -->
+    <string name="proctor_dialog_title">Verifikasi PIN Pengawas</string>
+    <string name="proctor_dialog_message">Masukkan 6 digit PIN Pengawas untuk menghentikan alarm atau mengakhiri sesi ujian.</string>
+    <string name="proctor_pin_hint">PIN Pengawas</string>
+    <string name="proctor_btn_end_exam">Akhiri Ujian</string>
+    <string name="proctor_btn_resume_exam">Lanjutkan Ujian</string>
+    <string name="proctor_btn_cancel">Batal</string>
+    <string name="proctor_pin_wrong">PIN Pengawas salah! Akses ditolak.</string>
+
+    <!-- Anti-Cheat & Siren Overlay -->
+    <string name="violation_title">PELANGGARAN KEAMANAN TERDETEKSI</string>
+    <string name="violation_siren_active">SIRINE ALARM AKTIF • VOLUME MAKSIMAL</string>
+    <string name="violation_btn_pin">Masukkan PIN Pengawas</string>
+    <string name="violation_reason_left_app">Terdeteksi percobaan keluar dari aplikasi (Home / Recent Apps / Pindah Aplikasi) tanpa izin pengawas.</string>
+    <string name="violation_reason_focus_lost">Jendela ujian kehilangan fokus (kemungkinan notifikasi interaktif, pop-up, atau aplikasi melayang).</string>
+    <string name="violation_reason_split_screen">Mode Split-Screen / Multi-Window terdeteksi! Ujian wajib dalam layar penuh.</string>
+    <string name="violation_reason_bluetooth_on">Bluetooth diaktifkan di tengah ujian! Segera matikan Bluetooth dan panggil pengawas.</string>
+    <string name="violation_reason_overlay_detected">Aplikasi overlay pihak ketiga terdeteksi aktif selama sesi ujian.</string>
+    <string name="violation_reason_unpinned">Mode Pinned App (Sematkan Layar) dilepas di tengah ujian tanpa izin pengawas!</string>
+
+    <!-- Content Descriptions -->
+    <string name="cd_shield_icon">Ikon Keamanan Ujian</string>
+    <string name="cd_internet_icon">Ikon Status Internet</string>
+    <string name="cd_bluetooth_icon">Ikon Status Bluetooth</string>
+    <string name="cd_overlay_icon">Ikon Status Overlay</string>
+    <string name="cd_split_screen_icon">Ikon Status Split Screen</string>
+    <string name="cd_pin_app_icon">Ikon Status Pinned App</string>
+    <string name="cd_status_indicator">Indikator Status</string>
+    <string name="cd_warning_siren">Ikon Peringatan Pelanggaran</string>
+</resources>
