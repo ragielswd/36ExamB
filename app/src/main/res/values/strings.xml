@@ -42,6 +42,8 @@
     <string name="check_pinned_app_title">Status Pinned App</string>
     <string name="check_pinned_app_pass">Tersemat (Pinned) — Aplikasi terkunci di layar</string>
     <string name="check_pinned_app_fail">Belum Tersemat — Wajib aktifkan Pin / Sematkan Layar</string>
+    <string name="check_pinned_app_wait_others">Penuhi 4 status di atas (hijau) terlebih dahulu untuk mengaktifkan Pinned App</string>
+    <string name="error_pin_prerequisites_not_ready">Semua status di atas harus hijau sebelum mengaktifkan Pinned App.</string>
     <string name="btn_pin_app">Sematkan Aplikasi</string>
     <string name="pin_app_help_title">Aktifkan Sematkan Layar (App Pinning)</string>
     <string name="pin_app_help_message">Fitur Sematkan Aplikasi/Layar belum aktif di sistem Android Anda. Buka Pengaturan Keamanan lalu aktifkan \"Sematkan Aplikasi\" (App Pinning), kemudian tekan Sematkan Aplikasi kembali.</string>

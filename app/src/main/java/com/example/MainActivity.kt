@@ -261,7 +261,10 @@ class MainActivity : AppCompatActivity() {
         updateBluetoothRow(snapshot.bluetoothStatus)
         updateOverlayRow(snapshot.overlayAppsDetected)
         updateSplitScreenRow(snapshot.isSplitScreenActive)
-        updatePinnedAppRow(snapshot.isAppPinned)
+        updatePinnedAppRow(
+            isAppPinned = snapshot.isAppPinned,
+            prerequisitesReady = snapshot.arePrerequisitesReady
+        )
         updateOverallReadinessState(snapshot.isAllReady)
 
         return snapshot
@@ -371,7 +374,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun updatePinnedAppRow(isAppPinned: Boolean) {
+    private fun updatePinnedAppRow(isAppPinned: Boolean, prerequisitesReady: Boolean) {
         if (isAppPinned) {
             binding.ivPinnedAppStatusIcon.setImageResource(R.drawable.ic_status_check)
             binding.tvPinnedAppStatusDetail.text = getString(R.string.check_pinned_app_pass)
@@ -381,19 +384,31 @@ class MainActivity : AppCompatActivity() {
             binding.btnPinAppAction.visibility = View.GONE
         } else {
             binding.ivPinnedAppStatusIcon.setImageResource(R.drawable.ic_status_error)
-            binding.tvPinnedAppStatusDetail.text = getString(R.string.check_pinned_app_fail)
+            binding.btnPinAppAction.visibility = View.VISIBLE
+            binding.btnPinAppAction.isEnabled = prerequisitesReady
+            binding.btnPinAppAction.alpha = if (prerequisitesReady) 1.0f else 0.45f
+            binding.tvPinnedAppStatusDetail.text = if (prerequisitesReady) {
+                getString(R.string.check_pinned_app_fail)
+            } else {
+                getString(R.string.check_pinned_app_wait_others)
+            }
             binding.tvPinnedAppStatusDetail.setTextColor(
                 ContextCompat.getColor(this, R.color.status_fail_fg)
             )
-            binding.btnPinAppAction.visibility = View.VISIBLE
         }
     }
 
     /**
      * Meminta sistem Android menyematkan (Screen Pinning / Lock Task) aplikasi ini.
-     * Jika fitur App Pinning belum aktif di Pengaturan Keamanan sistem, tampilkan panduan.
+     * Hanya dapat diaktifkan apabila seluruh 4 status kesiapan di atasnya sudah hijau.
      */
     private fun tryStartAppPinning() {
+        val current = refreshDeviceReadiness()
+        if (!current.arePrerequisitesReady) {
+            showSnackbar(getString(R.string.error_pin_prerequisites_not_ready))
+            return
+        }
+
         try {
             startLockTask()
         } catch (_: Exception) {

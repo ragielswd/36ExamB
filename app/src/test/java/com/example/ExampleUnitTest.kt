@@ -6,9 +6,31 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * Pure JVM unit tests for Secure Exam 5-point readiness gating logic.
+ * Pure JVM unit tests for 36ExamB 5-point readiness and Pinned App prerequisite gating logic.
  */
 class ExampleUnitTest {
+
+    @Test
+    fun `pinned app activation requires all four prerequisite checks to pass`() {
+        val readyToPin = DeviceSecurityChecker.ReadinessSnapshot(
+            internetConnected = true,
+            bluetoothStatus = DeviceSecurityChecker.BluetoothStatus.PASS_OFF,
+            overlayAppsDetected = emptyList(),
+            isSplitScreenActive = false,
+            isAppPinned = false
+        )
+        assertTrue(readyToPin.arePrerequisitesReady)
+        assertFalse(readyToPin.isAllReady)
+
+        assertFalse(readyToPin.copy(internetConnected = false).arePrerequisitesReady)
+        assertFalse(
+            readyToPin.copy(bluetoothStatus = DeviceSecurityChecker.BluetoothStatus.FAIL_ON).arePrerequisitesReady
+        )
+        assertFalse(
+            readyToPin.copy(overlayAppsDetected = listOf("Floating Calc")).arePrerequisitesReady
+        )
+        assertFalse(readyToPin.copy(isSplitScreenActive = true).arePrerequisitesReady)
+    }
 
     @Test
     fun `readiness snapshot requires all five checks to pass`() {

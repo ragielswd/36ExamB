@@ -48,12 +48,14 @@ object DeviceSecurityChecker {
         val isSplitScreenReady: Boolean
             get() = !isSplitScreenActive
 
-        val isAllReady: Boolean
+        val arePrerequisitesReady: Boolean
             get() = internetConnected &&
                 isBluetoothReady &&
                 isOverlayReady &&
-                isSplitScreenReady &&
-                isAppPinned
+                isSplitScreenReady
+
+        val isAllReady: Boolean
+            get() = arePrerequisitesReady && isAppPinned
     }
 
     /**

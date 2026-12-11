@@ -11,7 +11,6 @@ import android.graphics.Bitmap
 import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.MediaPlayer
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -147,7 +146,7 @@ class ExamActivity : AppCompatActivity() {
         currentExamUrl = examUrl
         activeWebView = binding.webViewExam
 
-        setupControlBar(examUrl)
+        setupControlBar()
         activeWebView?.let { configureAndLoadWebView(it, examUrl, useSoftwareLayer = false) }
         setupViolationOverlayControls()
         checkSplitScreenViolation()
@@ -314,10 +313,7 @@ class ExamActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupControlBar(examUrl: String) {
-        val host = Uri.parse(examUrl).host.orEmpty().ifBlank { examUrl }
-        binding.tvExamDomain.text = host
-
+    private fun setupControlBar() {
         // 1. Tombol Back WebView: HANYA kembali ke riwayat halaman WebView, tidak keluar ujian
         binding.btnBack.setOnClickListener {
             val webView = activeWebView
@@ -427,7 +423,6 @@ class ExamActivity : AppCompatActivity() {
                     binding.progressBarExam.visibility = View.VISIBLE
                     url?.let {
                         currentExamUrl = it
-                        binding.tvExamDomain.text = Uri.parse(it).host.orEmpty().ifBlank { it }
                     }
                     updateBackButtonState()
                 }

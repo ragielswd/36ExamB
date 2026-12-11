@@ -41,7 +41,7 @@
             app:iconPadding="4dp"
             app:iconTint="@color/white" />
 
-        <!-- Indikator Mode Ujian Terkunci & Host Domain -->
+        <!-- Indikator Mode Ujian Terkunci (tanpa menampilkan link/domain web) -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -51,26 +51,26 @@
             android:orientation="vertical">
 
             <TextView
+                android:id="@+id/tvExamAppTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="@string/app_name"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
                 android:id="@+id/tvExamLockedBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:drawablePadding="4dp"
                 android:ellipsize="end"
                 android:maxLines="1"
                 android:text="@string/exam_locked_badge"
                 android:textColor="@color/brand_cyan_400"
-                android:textSize="11sp"
+                android:textSize="10sp"
                 android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tvExamDomain"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/brand_slate_200"
-                android:textSize="11sp"
-                tools:text="ujian.sekolah.sch.id" />
         </LinearLayout>
 
         <!-- Tombol Reload Halaman Ujian -->
