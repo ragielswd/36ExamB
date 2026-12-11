@@ -51,7 +51,7 @@ class ExamActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_EXAM_URL = "extra_exam_url"
-        const val PROCTOR_PIN = "123456"
+        const val PROCTOR_PIN = "ujian3636"
         private const val OVERLAY_WATCHDOG_INTERVAL_MS = 3000L
         private const val MAX_RENDERER_RECOVERIES = 2
     }

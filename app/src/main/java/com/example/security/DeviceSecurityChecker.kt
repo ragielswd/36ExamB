@@ -7,6 +7,7 @@ import android.app.AppOpsManager
 import android.bluetooth.BluetoothAdapter
 import android.bluetooth.BluetoothManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -167,22 +168,46 @@ object DeviceSecurityChecker {
     fun detectThirdPartyOverlayApps(context: Context): List<String> {
         val pm = context.packageManager
         val appOpsManager = context.getSystemService(Context.APP_OPS_SERVICE) as? AppOpsManager
-        val installedPackages: List<PackageInfo> = try {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pm.getInstalledPackages(
-                    PackageManager.PackageInfoFlags.of(PackageManager.GET_PERMISSIONS.toLong())
+        val launcherIntent = Intent(Intent.ACTION_MAIN, null).apply {
+            addCategory(Intent.CATEGORY_LAUNCHER)
+        }
+        val candidatePackages: List<PackageInfo> = try {
+            val resolveInfos = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pm.queryIntentActivities(
+                    launcherIntent,
+                    PackageManager.ResolveInfoFlags.of(PackageManager.MATCH_ALL.toLong())
                 )
             } else {
                 @Suppress("DEPRECATION")
-                pm.getInstalledPackages(PackageManager.GET_PERMISSIONS)
+                pm.queryIntentActivities(launcherIntent, PackageManager.MATCH_ALL)
             }
+            resolveInfos
+                .mapNotNull { it.activityInfo?.packageName }
+                .distinct()
+                .mapNotNull { pkgName ->
+                    try {
+                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            pm.getPackageInfo(
+                                pkgName,
+                                PackageManager.PackageInfoFlags.of(
+                                    PackageManager.GET_PERMISSIONS.toLong()
+                                )
+                            )
+                        } else {
+                            @Suppress("DEPRECATION")
+                            pm.getPackageInfo(pkgName, PackageManager.GET_PERMISSIONS)
+                        }
+                    } catch (_: Exception) {
+                        null
+                    }
+                }
         } catch (_: Exception) {
             return emptyList()
         }
 
         val suspiciousApps = mutableListOf<String>()
 
-        for (pkg in installedPackages) {
+        for (pkg in candidatePackages) {
             if (pkg.packageName == context.packageName) continue
             val appInfo = pkg.applicationInfo ?: continue
 

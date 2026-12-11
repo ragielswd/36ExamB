@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <!-- Akses jaringan untuk memuat halaman ujian dan memantau konektivitas -->
     <uses-permission android:name="android.permission.INTERNET" />
@@ -9,9 +8,6 @@
     <!-- Izin Bluetooth untuk Android <= 11 (API <= 30) -->
     <uses-permission
         android:name="android.permission.BLUETOOTH"
-        android:maxSdkVersion="30" />
-    <uses-permission
-        android:name="android.permission.BLUETOOTH_ADMIN"
         android:maxSdkVersion="30" />
 
     <!-- Izin Bluetooth Connect wajib untuk Android 12+ (API 31+) -->
@@ -23,11 +19,7 @@
     <!-- Getar tambahan saat pelanggaran keamanan terdeteksi -->
     <uses-permission android:name="android.permission.VIBRATE" />
 
-    <!-- Deteksi aplikasi pihak ketiga yang memiliki izin SYSTEM_ALERT_WINDOW (Floating Overlay) -->
-    <uses-permission
-        android:name="android.permission.QUERY_ALL_PACKAGES"
-        tools:ignore="QueryAllPackagesPermission" />
-
+    <!-- Package visibility aman tanpa QUERY_ALL_PACKAGES agar tidak diblokir Play Protect saat sideload APK -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -43,8 +35,7 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SecureExam"
-        android:usesCleartextTraffic="true">
+        android:theme="@style/Theme.SecureExam">
 
         <!-- Halaman Utama: Device Readiness Dashboard -->
         <activity

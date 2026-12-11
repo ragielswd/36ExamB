@@ -33,8 +33,9 @@
             android:id="@+id/etProctorPin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:inputType="numberPassword"
-            android:maxLength="6"
-            android:minHeight="52dp" />
+            android:inputType="textPassword"
+            android:maxLength="32"
+            android:minHeight="52dp"
+            android:singleLine="true" />
     </com.google.android.material.textfield.TextInputLayout>
 </LinearLayout>

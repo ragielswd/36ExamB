@@ -68,7 +68,7 @@
 
     <!-- Proctor PIN Dialog -->
     <string name="proctor_dialog_title">Verifikasi PIN Pengawas</string>
-    <string name="proctor_dialog_message">Masukkan 6 digit PIN Pengawas untuk menghentikan alarm atau mengakhiri sesi ujian.</string>
+    <string name="proctor_dialog_message">Masukkan PIN Pengawas untuk menghentikan alarm atau mengakhiri sesi ujian.</string>
     <string name="proctor_pin_hint">PIN Pengawas</string>
     <string name="proctor_btn_end_exam">Akhiri Ujian</string>
     <string name="proctor_btn_resume_exam">Lanjutkan Ujian</string>
