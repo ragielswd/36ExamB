@@ -53,6 +53,7 @@ class ExamActivity : AppCompatActivity() {
         const val PROCTOR_PIN = "ujian3636"
         private const val OVERLAY_WATCHDOG_INTERVAL_MS = 3000L
         private const val MAX_RENDERER_RECOVERIES = 2
+        private var activeExitPlayer: MediaPlayer? = null
     }
 
     private lateinit var binding: ActivityExamBinding
@@ -667,6 +668,58 @@ class ExamActivity : AppCompatActivity() {
     }
 
     /**
+     * Memutar suara konfirmasi (R.raw.exam_exit_sound) saat siswa selesai mengerjakan
+     * soal dan keluar resmi dari sesi ujian menggunakan PIN Pengawas.
+     * Disimpan sementara pada companion object dan otomatis dilepas setelah selesai
+     * agar audio tetap tuntas meski ExamActivity langsung ditutup.
+     */
+    private fun playExamExitSound() {
+        enforceMaxVolume()
+        releaseActiveExitPlayer()
+
+        try {
+            val appCtx = applicationContext
+            val afd = appCtx.resources.openRawResourceFd(R.raw.exam_exit_sound) ?: return
+            val player = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                        .build()
+                )
+                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                isLooping = false
+                setOnCompletionListener { releaseActiveExitPlayer() }
+                setOnErrorListener { _, _, _ ->
+                    releaseActiveExitPlayer()
+                    true
+                }
+                prepare()
+                start()
+            }
+            activeExitPlayer = player
+        } catch (_: Exception) {
+            releaseActiveExitPlayer()
+        }
+    }
+
+    private fun releaseActiveExitPlayer() {
+        activeExitPlayer?.let { player ->
+            try {
+                if (player.isPlaying) {
+                    player.stop()
+                }
+                player.reset()
+                player.release()
+            } catch (_: Exception) {
+                // Abaikan jika resource sudah dilepas sebelumnya
+            }
+        }
+        activeExitPlayer = null
+    }
+
+    /**
      * Menampilkan dialog verifikasi PIN Pengawas (ujian3636).
      * Satu-satunya cara resmi untuk menghentikan sirine alarm dan mengakhiri sesi ujian.
      */
@@ -700,6 +753,7 @@ class ExamActivity : AppCompatActivity() {
                     isExamFinished = true
                     isViolationActive = false
                     stopSirenAlarm()
+                    playExamExitSound()
                     try {
                         stopLockTask()
                     } catch (_: Exception) {

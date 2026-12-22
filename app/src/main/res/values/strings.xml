@@ -3,7 +3,7 @@
 
     <!-- Dashboard Header -->
     <string name="dashboard_title">36ExamB</string>
-    <string name="dashboard_subtitle">Dasbor Kesiapan Perangkat &amp; Akses Ujian Terkunci</string>
+    <string name="dashboard_subtitle">Dashboard Kesiapan Perangkat &amp; Akses Ujian Terkunci</string>
     <string name="badge_ready">SIAP UJIAN</string>
     <string name="badge_not_ready">BELUM MEMENUHI SYARAT</string>
 
